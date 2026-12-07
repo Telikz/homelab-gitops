@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-config
+  namespace: homepage
+data:
+  kubernetes.yaml: |
+    mode: cluster
+  docker.yaml: ""
+  settings.yaml: |
+    title: Homelab
+    theme: dark
+    color: slate
+    headerStyle: clean
+    layout:
+      Platform:
+        style: row
+        columns: 2
+  widgets.yaml: |
+    - kubernetes:
+        cluster:
+          show: true
+          cpu: true
+          memory: true
+          showLabel: true
+          label: "K3s Cluster"
+        nodes:
+          show: true
+          cpu: true
+          memory: true
+          showLabel: true
+    - search:
+        provider: duckduckgo
+        target: _blank
+    - datetime:
+        text_size: xl
+        format:
+          timeStyle: short
+          dateStyle: medium
+  services.yaml: |
+    - Platform:
+        - ArgoCD:
+            icon: argo-cd.png
+            href: /argocd
+            description: GitOps continuous delivery for K3s
+        - GitOps Repo:
+            icon: github.png
+            href: https://github.com/Telikz/homelab-gitops
+            description: Declarative cluster config (App-of-Apps)
+  bookmarks.yaml: |
+    - Resources:
+        - Tailscale Admin:
+            - abbr: TS
+              href: https://login.tailscale.com/admin/machines
+        - K3s Docs:
+            - abbr: K3
+              href: https://docs.k3s.io/
+        - ArgoCD Docs:
+            - abbr: AC
+              href: https://argo-cd.readthedocs.io/
